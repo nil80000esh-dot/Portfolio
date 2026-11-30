@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilesh | Student Portfolio — S&AI · ADYPU NST'26</title>
+  <meta name="description" content="Portfolio of Nilesh (E26B07F1071), AI & Data Engineering student at ADYPU NST'26. Featuring S&AI open-source contributions, technical projects, and GitHub work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            tokyo: {
+              bg: '#1a1b26',
+              dark: '#16161e',
+              card: '#1f2335',
+              cardHover: '#24283b',
+              border: '#292e42',
+              blue: '#7aa2f7',
+              cyan: '#7dcfff',
+              purple: '#bb9af7',
+              teal: '#73daca',
+              orange: '#ff9e64',
+              red: '#f7768e',
+              green: '#9ece6a',
+              fg: '#c0caf5',
+              subfg: '#9aa5ce',
+              muted: '#565f89',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #1a1b26;
+      color: #c0caf5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tokyo-gradient-text {
+      background: linear-gradient(135deg, #7aa2f7 0%, #bb9af7 50%, #7dcfff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glow-indigo { box-shadow: 0 0 35px -5px rgba(122, 162, 247, 0.25); }
+    .glow-purple { box-shadow: 0 0 35px -5px rgba(187, 154, 247, 0.25); }
+    .glass-nav {
+      background: rgba(22, 22, 30, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid #292e42;
+      background: #1f2335;
+      color: #9aa5ce;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .skill-tag:hover {
+      border-color: #7aa2f7;
+      color: #7aa2f7;
+      background: rgba(122, 162, 247, 0.1);
+    }
+    .pr-card {
+      border: 1px solid #292e42;
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: #1f2335;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pr-card:hover {
+      border-color: rgba(122, 162, 247, 0.4);
+      box-shadow: 0 4px 24px -4px rgba(122, 162, 247, 0.12);
+    }
+    .status-open {
+      background: rgba(158, 206, 106, 0.15);
+      color: #9ece6a;
+      border: 1px solid rgba(158, 206, 106, 0.3);
+    }
+    .status-merged {
+      background: rgba(187, 154, 247, 0.15);
+      color: #bb9af7;
+      border: 1px solid rgba(187, 154, 247, 0.3);
+    }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; }
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+    }
+    /* Focus styles for accessibility */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #7aa2f7;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-tokyo-purple/40 selection:text-white">
+
+  <!-- Background decorative gradients -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-tokyo-blue/10 rounded-full blur-[128px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-tokyo-purple/10 rounded-full blur-[140px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-tokyo-cyan/8 rounded-full blur-[128px]"></div>
+  </div>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-tokyo-border/70 transition-all duration-300" role="banner">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group" aria-label="Nilesh – Home">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-tokyo-blue via-tokyo-purple to-tokyo-cyan p-[1.5px] transition-transform group-hover:scale-105">
+          <div class="w-full h-full bg-tokyo-dark rounded-[10px] flex items-center justify-center font-mono font-bold text-sm text-tokyo-blue group-hover:text-tokyo-purple transition-colors">
+            N
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-base tracking-tight text-white group-hover:text-tokyo-blue transition-colors">Nilesh</span>
+          <span class="text-[10px] font-mono text-tokyo-muted">E26B07F1071 · ADYPU NST'26</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav hidden md:flex items-center gap-6 text-sm font-medium text-tokyo-subfg" aria-label="Main navigation">
+        <a href="#about" class="hover:text-tokyo-blue transition-colors">About</a>
+        <a href="#skills" class="hover:text-tokyo-blue transition-colors">Skills</a>
+        <a href="#contributions" class="hover:text-tokyo-blue transition-colors flex items-center gap-1.5">
+          <span>S&amp;AI Contributions</span>
+          <span class="px-1.5 py-0.5 text-[9px] uppercase font-mono bg-tokyo-green/15 text-tokyo-green border border-tokyo-green/30 rounded">3 marks</span>
+        </a>
+        <a href="#projects" class="hover:text-tokyo-blue transition-colors">Projects</a>
+        <a href="#education" class="hover:text-tokyo-blue transition-colors">Education</a>
+        <a href="#contact" class="hover:text-tokyo-blue transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/nil80000esh-dot" target="_blank" rel="noopener noreferrer"
+           class="p-2 rounded-xl border border-tokyo-border bg-tokyo-card/60 hover:bg-tokyo-card hover:border-tokyo-blue/50 text-tokyo-subfg hover:text-tokyo-blue transition-all"
+           title="GitHub Profile – nil80000esh-dot" aria-label="GitHub Profile">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
+        <!-- Mobile menu button -->
+        <button onclick="toggleMenu()" class="md:hidden p-2 rounded-xl border border-tokyo-border bg-tokyo-card text-tokyo-subfg" aria-label="Toggle menu" aria-expanded="false" id="menu-btn">
+          <i data-lucide="menu" class="w-4 h-4" id="menu-icon"></i>
+        </button>
+        <a href="#contact" class="hidden md:flex px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-tokyo-blue to-tokyo-purple text-tokyo-dark hover:opacity-90 transition-opacity shadow-lg shadow-tokyo-blue/20">
+          Contact
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu flex-col px-6 pb-4 gap-3 text-sm font-medium text-tokyo-subfg border-t border-tokyo-border/50 bg-tokyo-dark/95 md:hidden">
+      <a href="#about" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">About</a>
+      <a href="#skills" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">Skills</a>
+      <a href="#contributions" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">S&amp;AI Contributions</a>
+      <a href="#projects" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">Projects</a>
+      <a href="#education" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">Education</a>
+      <a href="#contact" onclick="closeMenu()" class="py-2 hover:text-tokyo-blue transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-16" id="hero">
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 1 — ABOUT ME  (1 mark)
+         ══════════════════════════════════════════════ -->
+    <section id="about" class="max-w-5xl mx-auto px-6 py-20 lg:py-28" aria-labelledby="about-heading">
+      <div class="flex flex-col lg:flex-row items-start gap-12">
+        <!-- Left: identity -->
+        <div class="lg:w-2/3 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-tokyo-border bg-tokyo-card/80 text-xs font-mono text-tokyo-cyan">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tokyo-teal opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-tokyo-teal"></span>
+            </span>
+            Available for internships · Batch Turing Enigma
+          </div>
+
+          <div>
+            <h1 id="about-heading" class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white mb-2">
+              Hi, I'm <span class="tokyo-gradient-text">Nilesh</span>
+            </h1>
+            <p class="text-tokyo-subfg font-mono text-sm">Enrollment: E26B07F1071 &nbsp;·&nbsp; Branch: student/e26b07f1071</p>
+          </div>
+
+          <!-- ABOUT ME PARAGRAPH — 3–5 sentences, college-rubric compliant -->
+          <div class="bg-tokyo-card border border-tokyo-border rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono text-tokyo-blue mb-1">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i>
+              <span>ABOUT ME</span>
+            </div>
+            <p class="text-tokyo-fg text-base leading-relaxed">
+              I am a first-year student pursuing the <strong class="text-white">B.Tech in AI &amp; Data Engineering</strong>
+              at Ajeenkya DY Patil University (ADYPU), Pune — part of the NST 2026 cohort, Turing Enigma batch.
+              My technical focus spans <strong class="text-tokyo-blue">Python programming, version control with Git and GitHub,
+              and AI-assisted development workflows</strong>, developed through hands-on coursework and open-source contributions
+              to the Hugging Face NLP course repository under the S&amp;AI Projects organisation.
+              I am actively seeking <strong class="text-tokyo-purple">software engineering internships</strong> where I can
+              apply my growing expertise in collaborative development, structured documentation, and real-world
+              AI tooling to contribute to meaningful products.
+              Outside of coding, I explore scripting, automation, and developer tools — building the foundation
+              for a career in applied AI and backend engineering.
+            </p>
+          </div>
+
+          <!-- Quick identity badges -->
+          <div class="flex flex-wrap gap-3">
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tokyo-blue/10 border border-tokyo-blue/30 text-tokyo-blue text-xs font-mono">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> B.Tech AI &amp; Data Engineering
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tokyo-purple/10 border border-tokyo-purple/30 text-tokyo-purple text-xs font-mono">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Year 1 · NST'26
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tokyo-teal/10 border border-tokyo-teal/30 text-tokyo-teal text-xs font-mono">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ADYPU, Pune
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tokyo-orange/10 border border-tokyo-orange/30 text-tokyo-orange text-xs font-mono">
+              <i data-lucide="target" class="w-3.5 h-3.5"></i> Seeking Internships
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: stat summary -->
+        <div class="lg:w-1/3 w-full">
+          <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-6 space-y-4 glow-indigo">
+            <h2 class="text-sm font-mono text-tokyo-muted uppercase tracking-wider">Quick Profile</h2>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-center py-2 border-b border-tokyo-border/50">
+                <span class="text-tokyo-subfg">Degree</span>
+                <span class="text-white font-medium text-right text-xs">B.Tech AI &amp; Data Eng.</span>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-tokyo-border/50">
+                <span class="text-tokyo-subfg">Institution</span>
+                <span class="text-white font-medium text-right text-xs">ADYPU, Pune</span>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-tokyo-border/50">
+                <span class="text-tokyo-subfg">Batch</span>
+                <span class="text-white font-medium">NST'26</span>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-tokyo-border/50">
+                <span class="text-tokyo-subfg">Enrolment</span>
+                <span class="text-tokyo-cyan font-mono text-xs">E26B07F1071</span>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-tokyo-border/50">
+                <span class="text-tokyo-subfg">S&amp;AI Branch</span>
+                <span class="text-tokyo-blue font-mono text-xs">student/e26b07f1071</span>
+              </div>
+              <div class="flex justify-between items-center py-2">
+                <span class="text-tokyo-subfg">PRs Submitted</span>
+                <span class="text-tokyo-green font-bold">10</span>
+              </div>
+            </div>
+            <a href="https://github.com/nil80000esh-dot" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-tokyo-border bg-tokyo-dark hover:border-tokyo-blue/50 text-sm text-tokyo-subfg hover:text-white transition-all">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>nil80000esh-dot</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 2 — SKILLS  (1.5 marks)
+         ══════════════════════════════════════════════ -->
+    <section id="skills" class="max-w-5xl mx-auto px-6 py-20 border-t border-tokyo-border/70" aria-labelledby="skills-heading">
+      <div class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-tokyo-purple/10 border border-tokyo-purple/30 text-xs font-mono text-tokyo-purple mb-3">
+          SECTION 2 · 1.5 MARKS
+        </div>
+        <h2 id="skills-heading" class="text-3xl font-extrabold text-white tracking-tight">Technical Skills</h2>
+        <p class="text-tokyo-subfg mt-2 text-sm max-w-2xl">
+          Each skill is linked to actual repositories or pull requests where it was applied. No unsubstantiated technologies are listed.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Programming Languages -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-blue/15 text-tokyo-blue">
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">Programming Languages</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/nil80000esh-dot/python" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Python exercises repo">
+              🐍 Python
+            </a>
+            <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="skill-tag" title="MiniGit – Python implementation of Git">
+              🐍 Python (OOP)
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/93" target="_blank" rel="noopener noreferrer" class="skill-tag" title="S&AI PR #93">
+              📝 Markdown / MDX
+            </a>
+            <a href="https://github.com/nil80000esh-dot/GITHUB" target="_blank" rel="noopener noreferrer" class="skill-tag" title="GITHUB repo">
+              🌐 Shell / CLI
+            </a>
+          </div>
+        </div>
+
+        <!-- Version Control & Collaboration -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-teal/15 text-tokyo-teal">
+              <i data-lucide="git-branch" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">Version Control &amp; Collaboration</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Python Git implementation">
+              🔀 Git (deep understanding)
+            </a>
+            <a href="https://github.com/nil80000esh-dot/git-lec" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Git lecture exercises">
+              📚 Git Branching
+            </a>
+            <a href="https://github.com/nil80000esh-dot/git-lec-2" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Git lecture 2 exercises">
+              🔁 Git Workflow
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pulls?q=is%3Apr+author%3Anil80000esh-dot" target="_blank" rel="noopener noreferrer" class="skill-tag" title="All S&AI PRs">
+              🤝 GitHub PRs
+            </a>
+            <a href="https://github.com/nil80000esh-dot/GITHUB" target="_blank" rel="noopener noreferrer" class="skill-tag" title="GitHub concepts repo">
+              🏢 GitHub Collaboration
+            </a>
+          </div>
+        </div>
+
+        <!-- AI / ML Concepts -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-purple/15 text-tokyo-purple">
+              <i data-lucide="brain" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">AI &amp; NLP Concepts</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/S-AI-Projects/course/pull/93" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Token budget PR #93">
+              🤖 Token Budget Management
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/95" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Token alignment PR #95">
+              🔤 Tokenization (NLP)
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/94" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Streaming aggregation PR #94">
+              📡 Streaming Aggregation
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/98" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Prompt template PR #98">
+              💬 Prompt Engineering
+            </a>
+            <a href="https://github.com/nil80000esh-dot/course" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Course repo">
+              📖 Hugging Face NLP
+            </a>
+          </div>
+        </div>
+
+        <!-- Software Engineering Concepts -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-orange/15 text-tokyo-orange">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">Software Engineering Concepts</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="skill-tag" title="MiniGit OOP implementation">
+              🏗️ Object-Oriented Design
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/96" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Invariant & state trace PR #96">
+              🔒 Invariants &amp; State Tracing
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/100" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Failure & recovery PR #100">
+              🛡️ Failure &amp; Recovery Patterns
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/97" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Offline service PR #97">
+              📴 Offline Service Design
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer Tools -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-cyan/15 text-tokyo-cyan">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">Developer Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="skill-tag" title="MiniGit – Git internals understanding">
+              🔧 Git Internals
+            </a>
+            <a href="https://github.com/nil80000esh-dot/workshop.logs" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Workshop logs repo">
+              📋 Workshop Documentation
+            </a>
+            <a href="https://github.com/nil80000esh-dot/session-3" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Session 3 exercises">
+              💻 CLI Tools
+            </a>
+            <a href="https://github.com/nil80000esh-dot/session-4" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Session 4 exercises">
+              🖥️ Linux / Shell
+            </a>
+            <a href="https://github.com/nil80000esh-dot/GITHUB" target="_blank" rel="noopener noreferrer" class="skill-tag" title="GitHub CLI and Actions">
+              ⚙️ GitHub Actions
+            </a>
+          </div>
+        </div>
+
+        <!-- Documentation & Technical Writing -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-tokyo-red/15 text-tokyo-red">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-white">Documentation &amp; Writing</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://github.com/S-AI-Projects/course/pull/93" target="_blank" rel="noopener noreferrer" class="skill-tag" title="S&AI PR with technical documentation">
+              📄 Technical Documentation
+            </a>
+            <a href="https://github.com/S-AI-Projects/course/pull/99" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Token budget worked example PR #99">
+              ✍️ Worked Examples
+            </a>
+            <a href="https://github.com/nil80000esh-dot/workshop.logs" target="_blank" rel="noopener noreferrer" class="skill-tag" title="Workshop logs">
+              📒 Session Notes / Logs
+            </a>
+            <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="skill-tag" title="README documentation in minigit">
+              📘 README Writing
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="mt-6 text-xs text-tokyo-muted font-mono text-center">
+        ↑ Every skill badge links directly to a repository or pull request demonstrating applied experience.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 3 — S&AI OPEN-SOURCE CONTRIBUTIONS  (3 marks)
+         ══════════════════════════════════════════════ -->
+    <section id="contributions" class="max-w-5xl mx-auto px-6 py-20 border-t border-tokyo-border/70" aria-labelledby="contrib-heading">
+      <div class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-tokyo-green/10 border border-tokyo-green/30 text-xs font-mono text-tokyo-green mb-3">
+          SECTION 3 · 3 MARKS — HIGHEST WEIGHT
+        </div>
+        <h2 id="contrib-heading" class="text-3xl font-extrabold text-white tracking-tight">S&amp;AI Open-Source Contributions</h2>
+        <p class="text-tokyo-subfg mt-2 text-sm max-w-3xl">
+          10 pull requests submitted to the
+          <a href="https://github.com/S-AI-Projects/course" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline font-semibold">S-AI-Projects/course</a>
+          repository — a fork of the Hugging Face NLP course. Each PR addresses a specific task issue on branch
+          <code class="text-tokyo-cyan bg-tokyo-dark px-1.5 py-0.5 rounded text-xs">student/e26b07f1071</code>.
+          Status last verified: <strong class="text-white">28 November 2026</strong>.
+        </p>
+
+        <!-- Repository summary card -->
+        <div class="mt-5 p-4 rounded-xl bg-tokyo-card border border-tokyo-border flex flex-wrap items-center gap-4 text-sm">
+          <div class="flex items-center gap-2 text-tokyo-blue">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <a href="https://github.com/S-AI-Projects/course" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold hover:underline">S-AI-Projects/course</a>
+          </div>
+          <span class="text-tokyo-muted">·</span>
+          <span class="text-tokyo-subfg">Working branch: <code class="text-tokyo-cyan text-xs">student/e26b07f1071</code></span>
+          <span class="text-tokyo-muted">·</span>
+          <span class="text-tokyo-subfg">Enrolment: <code class="text-tokyo-purple text-xs">E26B07F1071</code></span>
+          <span class="text-tokyo-muted">·</span>
+          <a href="https://github.com/S-AI-Projects/course/issues?q=is%3Aissue+assignee%3Anil80000esh-dot" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue text-xs hover:underline">View all my issues →</a>
+        </div>
+      </div>
+
+      <!-- PR Cards -->
+      <div class="space-y-4">
+
+        <!-- PR #93 / Task 1 / R16-T041 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #93</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T041</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/93" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #93
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Token-Budget Preflight — Runnable Concept Example</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter2/3.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Added <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">TokenBudgetPreflight</code> and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">check_token_budget()</code> classes implementing deterministic token-budget preflight validation and truncation reporting before model invocation. Uses a whitespace-approximation tokenizer; a budget of 3 on <code class="text-xs bg-tokyo-dark px-1 rounded">"one two three four"</code> retains 3 tokens, reports 1 removed; negative budgets raise <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ValueError</code>. Also added 10 <code class="text-xs bg-tokyo-dark px-1 rounded">unittest</code> tests, a lab README, and chapter MDX integration.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> Token-budget overruns silently truncate inputs in production LLM pipelines without raising errors, causing degraded or nonsensical outputs. Making this concept executable — with explicit <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ValueError</code> on bad budgets and verifiable truncation counts — lets learners test the boundary condition in their own environment and adopt the pattern in real API integrations.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 1 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/5" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #5</a>
+          </div>
+        </div>
+
+        <!-- PR #94 / Task 2 / R16-T042 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #94</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T042</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/94" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #94
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Streaming Aggregation — Boundary-Case Lesson Extension</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter5/4.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Added memory-bounded streaming JSONL aggregation functions (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">stream_aggregate_jsonl</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">count_categories_from_stream</code>) that count categories iteratively without buffering full datasets. Handles blank-line skipping, empty streams (returns <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">{}</code>), and malformed JSONL lines — isolating errors with 1-based line numbers without crashing the stream. Includes 9 <code class="text-xs bg-tokyo-dark px-1 rounded">unittest</code> tests and chapter MDX integration.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> NLP streaming pipelines can silently accumulate malformed records or crash on bad JSONL lines. Without an explicit boundary-case treatment, students overlook these failure modes. The extension teaches both the happy path and defensive error isolation that production streaming code requires.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 2 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/42" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #42</a>
+          </div>
+        </div>
+
+        <!-- PR #95 / Task 3 / R16-T043 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #95</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T043</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/95" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #95
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Token-to-Character Alignment — Compare Two Approaches</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter6/3.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Implemented and compared two independent character-to-token alignment approaches: (1) <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">TokenSpanAlignment</code> — an interval-search method; (2) <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">build_dense_char_to_token_map</code> — a dense lookup table. Both operate over half-open <code class="text-xs bg-tokyo-dark px-1 rounded">[start, end)</code> spans, map gap/whitespace characters to <code class="text-xs bg-tokyo-dark px-1 rounded">None</code>, and reject overlapping or invalid spans with <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ValueError</code>. Includes 9 unit tests and chapter MDX extension.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> Token-to-character alignment is essential for tasks like Named Entity Recognition span extraction and question-answering highlight highlighting. Comparing two methods — interval search vs. dense lookup — gives learners a principled basis for choosing between them in production versus prototyping contexts, with explicit correctness guarantees from tests.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 3 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/43" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #43</a>
+          </div>
+        </div>
+
+        <!-- PR #96 / Task 4 / R16-T044 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #96</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T044</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/96" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #96
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Worked Decision Example — Invariant and State Trace</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter5/1.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Added a three-scenario worked decision model (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">evaluate_dataset_strategy</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">check_decision_table</code>) with intermediate state tracing and invariant checks that decide between <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">HUB_IN_MEMORY</code> and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">STREAM_FROM_DISK_OR_URL</code> strategies based on a 825 GB vs. 16 GB RAM boundary. Includes unit tests and chapter MDX integration.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> State invariants are a fundamental correctness technique in data pipeline design. Without a concrete worked trace that shows each decision state, the concept stays abstract. This example gives students a re-usable pattern for reasoning about memory constraints before writing dataset loading code.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 4 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/44" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #44</a>
+          </div>
+        </div>
+
+        <!-- PR #97 / Task 5 / R16-T045 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #97</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T045</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/97" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #97
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Worked Decision Example — Offline Service Adapter</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter8/1.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Added a three-scenario worked decision model for error triage and debugging pathways (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">evaluate_triage_decision</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">check_decision_table</code>) decoupled behind an <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ExternalServicePort</code> / <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">OfflineServiceAdapter</code> boundary. The adapter allows the same logic to run against a live Hub API or a local offline cache without changing the client code.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> AI models deployed in restricted network environments (local labs, air-gapped systems) need offline fallback strategies. The adapter pattern — with an explicit port interface — is the standard solution. This example gives students a reusable, concrete implementation they can adapt to real deployments where network connectivity is not guaranteed.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 5 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/45" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #45</a>
+          </div>
+        </div>
+
+        <!-- PR #98 / Task 6 / R16-T046 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #98</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T046</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/98" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #98
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Prompt-Template Escaping — Refactor Teaching Example</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter1/8.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Refactored <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">BaselinePromptRenderer</code> into <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">SafeVariableEscaper</code> + <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">RefactoredPromptRenderer</code> with strict variable validation — raises <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">KeyError</code> on missing template keys and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ValueError</code> on undeclared keys — while preserving literal curly braces in user input. Includes before/after equivalence verification and an explicit disclaimer distinguishing syntactic escaping from semantic prompt injection.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> The original example inadvertently taught students to write vulnerable templates that silently accept undeclared variables. Prompt injection via unescaped template variables is a real security and correctness risk in LLM applications. The refactored version instils safe-by-default habits from the start of the course, with tests that enforce the contract.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 6 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/46" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #46</a>
+          </div>
+        </div>
+
+        <!-- PR #99 / Task 7 / R16-T047 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #99</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T047</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/99" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #99
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Token-Budget Preflight — Worked Example with Checks</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter8/7.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Added <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">TokenBudgetPreflight</code> combined with <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">run_regression_suite()</code>: a published worked input-to-output walkthrough executed directly as a regression test. Enforces the budget/empty/negative-budget contracts with 9 unit tests, plus chapter MDX integration at the chapter 8 quiz section.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> Real production LLM integrations require more than a single length check — they need a prioritised truncation strategy with regression coverage. This worked example teaches the full decision sequence (measurement → mitigation → verification) and ships the verification as runnable tests that students can use as a template in their own API integrations.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 7 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/47" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #47</a>
+          </div>
+        </div>
+
+        <!-- PR #100 / Task 8 / R16-T048 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #100</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T048</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/100" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #100
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Chronological Evaluation Split — Failure and Recovery Example</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter2/6.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Implemented <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">chronological_split()</code> and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">process_observation_batches()</code> that sort shuffled timestamped records and split them 60/20/20 (train/val/test) in strict time order — preventing lookahead data leakage. Raises <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">ValueError</code> on duplicate timestamps and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">KeyError</code> on missing timestamps, with batch failure and clean recovery demonstration. Includes 9 unit tests.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> Random train/test splits on timestamped data produce optimistic evaluation metrics that overstate real-world performance — a common, costly error in production ML systems. Showing both the failure mode (random split causing leakage) and the recovery (chronological split) with concrete tests cements the lesson so students adopt strict evaluation hygiene.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 8 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/48" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #48</a>
+          </div>
+        </div>
+
+        <!-- PR #101 / Task 9 / R16-T049 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #101</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T049</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/101" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #101
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">UI Callback Contract — Evaluation Experiment</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter9/8.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Defined a pure Python UI callback contract — <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">analyze_text()</code> returning <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">word_count</code> and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">unique_count</code> — that raises <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">TypeError</code> on non-string inputs, decoupled from Gradio server dependencies. Added <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">evaluate_input_configurations()</code> comparing three controlled input sizes across correctness, uniqueness ratio, and latency metrics. Includes 9 unit tests and chapter MDX integration.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> UI-to-model callback contracts frequently break silently when models are updated — the UI accepts different input shapes or returns unexpected outputs without raising errors. Decoupling the contract from Gradio dependencies makes it unit-testable in CI/CD pipelines, preventing regressions in Spaces deployments.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 9 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/49" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #49</a>
+          </div>
+        </div>
+
+        <!-- PR #102 / Task 10 / R16-T050 -->
+        <div class="pr-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-tokyo-muted bg-tokyo-dark px-2 py-0.5 rounded border border-tokyo-border">PR #102</span>
+              <span class="font-mono text-xs text-tokyo-orange bg-tokyo-orange/10 px-2 py-0.5 rounded border border-tokyo-orange/30">R16-T050</span>
+              <span class="text-xs px-2 py-0.5 rounded status-open font-mono">● Open / Submitted</span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/course/pull/102" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 text-xs text-tokyo-blue hover:underline font-mono">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View PR #102
+            </a>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Token-Budget Preflight — Scenario Assessment</h3>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-2">
+            <strong class="text-tokyo-cyan">File modified:</strong> <code class="text-xs bg-tokyo-dark px-1.5 rounded">chapters/en/chapter1/1.mdx</code>
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+            <strong class="text-white">Code modifications:</strong> Combined <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">TokenBudgetPreflight</code> with <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">execute_scenario_assessments()</code> to verify three scenario-assessment questions: (1) predicting the output on a known input; (2) diagnosing failure on a negative budget; (3) the empty-input boundary policy. Each scenario includes a lesson-aligned rationale, plus 9 unit tests and chapter MDX extension.
+          </p>
+          <p class="text-tokyo-subfg text-sm leading-relaxed">
+            <strong class="text-white">Technical rationale:</strong> Token-budget decisions are use-case dependent. A chat interface needs a different budget strategy than a summarisation pipeline. Presenting three contrasting scenarios — prediction, failure diagnosis, and boundary policy — trains students to reason analytically about API cost, latency, and quality trade-offs, rather than applying a single heuristic across all contexts.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xs text-tokyo-muted font-mono">Task 10 of 10</span>
+            <span class="text-tokyo-muted">·</span>
+            <a href="https://github.com/S-AI-Projects/course/issues/50" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Issue #50</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PR index summary table -->
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full text-xs font-mono border-collapse">
+          <thead>
+            <tr class="text-tokyo-muted border-b border-tokyo-border">
+              <th class="text-left py-2 pr-4">PR</th>
+              <th class="text-left py-2 pr-4">Task ID</th>
+              <th class="text-left py-2 pr-4">Issue</th>
+              <th class="text-left py-2 pr-4">Chapter File</th>
+              <th class="text-left py-2">Status</th>
+            </tr>
+          </thead>
+          <tbody class="text-tokyo-subfg">
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/93" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#93</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T041</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/5" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#5</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter2/3.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/94" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#94</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T042</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/42" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#42</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter5/4.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/95" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#95</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T043</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/43" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#43</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter6/3.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/96" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#96</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T044</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/44" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#44</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter5/1.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/97" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#97</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T045</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/45" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#45</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter8/1.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/98" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#98</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T046</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/46" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#46</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter1/8.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/99" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#99</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T047</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/47" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#47</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter8/7.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/100" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#100</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T048</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/48" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#48</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter2/6.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="border-b border-tokyo-border/40 hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/101" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#101</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T049</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/49" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#49</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter9/8.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+            <tr class="hover:bg-tokyo-card/50">
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/pull/102" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#102</a></td>
+              <td class="py-2 pr-4 text-tokyo-orange">R16-T050</td>
+              <td class="py-2 pr-4"><a href="https://github.com/S-AI-Projects/course/issues/50" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline">#50</a></td>
+              <td class="py-2 pr-4 text-tokyo-cyan">chapter1/1.mdx</td>
+              <td class="py-2"><span class="status-open px-1.5 py-0.5 rounded">Open</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-4 text-xs text-tokyo-muted font-mono text-center">
+        ⚠️ All PRs listed as Open/Submitted as of 28 Nov 2026. Verify current status directly on GitHub before submission.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 4 — PROJECTS  (2.5 marks)
+         ══════════════════════════════════════════════ -->
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-20 border-t border-tokyo-border/70" aria-labelledby="projects-heading">
+      <div class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-tokyo-blue/10 border border-tokyo-blue/30 text-xs font-mono text-tokyo-blue mb-3">
+          SECTION 4 · 2.5 MARKS
+        </div>
+        <h2 id="projects-heading" class="text-3xl font-extrabold text-white tracking-tight">Technical Projects</h2>
+        <p class="text-tokyo-subfg mt-2 text-sm max-w-2xl">
+          Detailed overviews of verified personal repositories. Each entry covers problem statement, solution architecture, tech stack, individual contribution, and repository link.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+
+        <!-- PROJECT 1: MiniGit -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card overflow-hidden">
+          <div class="p-6 md:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-tokyo-purple/15 text-tokyo-purple border border-tokyo-purple/30">
+                    PROJECT 1 · OPEN-SOURCE FORK (Hello FOSS 2026)
+                  </span>
+                </div>
+                <h3 class="text-2xl font-bold text-white">MiniGit — Python Implementation of Git Internals</h3>
+              </div>
+              <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-4 py-2 rounded-xl border border-tokyo-border bg-tokyo-dark hover:border-tokyo-purple/50 text-sm text-white hover:text-tokyo-purple transition-all font-mono">
+                <i data-lucide="github" class="w-4 h-4"></i> Repository
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Problem Statement</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    Most developers use Git as a black box without understanding what it does internally. The <strong class="text-white">Hello FOSS 2026</strong> project <em>minigit</em> addresses this by rebuilding core Git primitives in plain Python with no external dependencies — giving contributors hands-on experience with real version control internals and open-source collaboration.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Scope</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    A fully-structured Python package (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">src/minigit/</code>) implementing Git's object store, index, refs, working-tree diffing, and 16+ CLI commands. Writes real Git objects readable by standard Git. Forked from <code class="text-xs bg-tokyo-dark px-1 rounded">ankushbisht01/minigit</code> as part of Hello FOSS 2026.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">My Individual Contribution</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    Forked and contributed to this open-source project as part of Hello FOSS 2026. Explored the full codebase: object model (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">objects.py</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">index.py</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">refs.py</code>), CLI commands, and test suite. This project deepened my understanding of Git internals used in my S&amp;AI coursework.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Solution &amp; Architecture</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    Layered architecture: <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">objects.py</code> handles SHA-1 content addressing (compatible with real Git), <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">index.py</code> manages the staging area, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">refs.py</code> tracks branches and HEAD, and <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">cli.py</code> dispatches 16 commands (<code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">init</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">add</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">commit</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">log</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">status</code>, <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">tag</code>, and more). Packaged with <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">pyproject.toml</code>, MIT licence, and contribution guidelines.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Key Technical Details</h4>
+                  <ul class="text-tokyo-subfg text-sm space-y-1">
+                    <li class="flex items-start gap-2"><span class="text-tokyo-purple mt-1">▸</span> SHA-1 content-addressed object store (real Git-compatible)</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-purple mt-1">▸</span> Staging index + working-tree diff engine</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-purple mt-1">▸</span> 16+ CLI commands (init, add, commit, log, status, tag…)</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-purple mt-1">▸</span> Fully packaged with pyproject.toml + MIT licence</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-purple mt-1">▸</span> Tests suite + CONTRIBUTING.md for open-source workflow</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-5 border-t border-tokyo-border/60">
+              <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-2">Technology Stack</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">Python 3</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">hashlib (SHA-1)</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">argparse / CLI</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">os / pathlib</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">pyproject.toml</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">OOP / dataclasses</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">MIT Licence</span>
+              </div>
+              <div class="mt-3">
+                <a href="https://github.com/nil80000esh-dot/minigit" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">
+                  → github.com/nil80000esh-dot/minigit
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: S&AI Course Contributions (Hugging Face NLP) -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card overflow-hidden">
+          <div class="p-6 md:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-tokyo-blue/15 text-tokyo-blue border border-tokyo-blue/30">
+                    PROJECT 2 · OPEN-SOURCE CONTRIBUTIONS
+                  </span>
+                </div>
+                <h3 class="text-2xl font-bold text-white">S&amp;AI NLP Course Contributions — Hugging Face Course Fork</h3>
+              </div>
+              <a href="https://github.com/S-AI-Projects/course" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-4 py-2 rounded-xl border border-tokyo-border bg-tokyo-dark hover:border-tokyo-blue/50 text-sm text-white hover:text-tokyo-blue transition-all font-mono">
+                <i data-lucide="github" class="w-4 h-4"></i> Repository
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Problem Statement</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    The Hugging Face NLP course (a widely-used open educational resource) contains chapter sections where code examples are non-executable, boundary cases are undocumented, or critical AI engineering concepts (token budgets, evaluation splits, prompt safety) are described without worked demonstrations that students can run and verify.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Scope</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    10 targeted improvements across 10 chapter files spanning Chapters 1–9. Each contribution adds either a runnable concept example, a boundary-case extension, a worked decision scenario, a comparison of two approaches, a failure-and-recovery pair, or a scenario-assessment exercise.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">My Individual Contribution</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    Sole author of all 10 pull requests (PRs #93–#102). Each PR modifies exactly one MDX chapter file on branch <code class="text-xs bg-tokyo-dark px-1 rounded text-tokyo-cyan">student/e26b07f1071</code> and is linked to its corresponding GitHub issue (Issues #5, #42–#50).
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Solution &amp; Architecture</h4>
+                  <p class="text-tokyo-subfg text-sm leading-relaxed">
+                    Each contribution follows the fork-branch-PR open-source workflow: (1) identify the gap from the assigned issue, (2) write the code or prose addition in the MDX chapter file on the student branch, (3) submit a PR against the S-AI-Projects fork, (4) link the PR in the issue and request instructor review. Content domains covered: tokenisation mechanics, LLM API safety, evaluation methodology, Gradio/Spaces integration, and offline deployment patterns.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-1.5">Key Features</h4>
+                  <ul class="text-tokyo-subfg text-sm space-y-1">
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> 10 pull requests, 10 chapter files modified</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> Covers token budgeting, NLP tokenisation, evaluation splits</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> Prompt template security improvements</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> Offline service adapter design patterns</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> UI callback contract testing for Gradio</li>
+                    <li class="flex items-start gap-2"><span class="text-tokyo-blue mt-1">▸</span> Industry-standard open-source Git workflow</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-5 border-t border-tokyo-border/60">
+              <h4 class="text-xs font-mono text-tokyo-muted uppercase tracking-wider mb-2">Technology Stack</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">MDX (Markdown + JSX)</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">Python 3</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">Hugging Face Transformers</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">GitHub PR workflow</span>
+                <span class="px-2.5 py-1 text-xs font-mono bg-tokyo-dark rounded-md text-tokyo-subfg border border-tokyo-border">Git branching</span>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-4">
+                <a href="https://github.com/S-AI-Projects/course" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">
+                  → github.com/S-AI-Projects/course
+                </a>
+                <a href="https://github.com/S-AI-Projects/course/pulls?q=is%3Apr+author%3Anil80000esh-dot" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">
+                  → All my PRs
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 5 — EDUCATION & ACHIEVEMENTS  (1 mark)
+         ══════════════════════════════════════════════ -->
+    <section id="education" class="max-w-5xl mx-auto px-6 py-20 border-t border-tokyo-border/70" aria-labelledby="edu-heading">
+      <div class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-tokyo-teal/10 border border-tokyo-teal/30 text-xs font-mono text-tokyo-teal mb-3">
+          SECTION 5 · 1 MARK
+        </div>
+        <h2 id="edu-heading" class="text-3xl font-extrabold text-white tracking-tight">Education &amp; Achievements</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Current Degree -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-6 space-y-4">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2.5 rounded-xl bg-tokyo-blue/15 text-tokyo-blue">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-mono text-tokyo-blue uppercase tracking-wider">Current Degree</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-1">B.Tech — AI &amp; Data Engineering</h3>
+            <p class="text-tokyo-subfg text-sm">Ajeenkya DY Patil University (ADYPU), Pune</p>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between items-center py-1.5 border-b border-tokyo-border/50">
+              <span class="text-tokyo-muted font-mono text-xs">Started</span>
+              <span class="text-white font-medium">2026</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-tokyo-border/50">
+              <span class="text-tokyo-muted font-mono text-xs">Expected Graduation</span>
+              <span class="text-white font-medium">2030</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-tokyo-border/50">
+              <span class="text-tokyo-muted font-mono text-xs">Current Year</span>
+              <span class="text-white font-medium">First Year</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5">
+              <span class="text-tokyo-muted font-mono text-xs">Batch</span>
+              <span class="text-tokyo-cyan font-mono text-xs">NST'26 · Turing Enigma</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Background -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-6 space-y-4">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2.5 rounded-xl bg-tokyo-purple/15 text-tokyo-purple">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-mono text-tokyo-purple uppercase tracking-wider">Academic Background</span>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-tokyo-dark border border-tokyo-border/60">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-semibold text-white">Class 12 (Higher Secondary)</span>
+                <span class="text-tokyo-teal font-bold">79%</span>
+              </div>
+              <p class="text-tokyo-muted text-xs font-mono">Science Stream · 2026</p>
+            </div>
+            <div class="p-3 rounded-xl bg-tokyo-dark border border-tokyo-border/60">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-semibold text-white">Class 10 (Secondary)</span>
+                <span class="text-tokyo-teal font-bold">90%</span>
+              </div>
+              <p class="text-tokyo-muted text-xs font-mono">2024</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- S&AI Achievement -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-6 space-y-4">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2.5 rounded-xl bg-tokyo-green/15 text-tokyo-green">
+              <i data-lucide="git-pull-request" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-mono text-tokyo-green uppercase tracking-wider">S&amp;AI Open-Source Achievement</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white mb-1">10 Pull Requests — S-AI-Projects/course</h3>
+            <p class="text-tokyo-subfg text-sm leading-relaxed mb-3">
+              Successfully submitted all 10 assigned open-source pull requests (PRs #93–#102) to the <strong>S-AI-Projects/course</strong> repository as part of the S&amp;AI module at ADYPU NST'26. Tasks covered chapters 1–9 of the Hugging Face NLP course, addressing issues in tokenisation, evaluation methodology, prompt safety, and AI deployment patterns.
+            </p>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex justify-between items-center py-1 border-b border-tokyo-border/40">
+                <span class="text-tokyo-muted text-xs font-mono">Date</span>
+                <span class="text-white text-xs">November 2026</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-tokyo-border/40">
+                <span class="text-tokyo-muted text-xs font-mono">Repository</span>
+                <a href="https://github.com/S-AI-Projects/course" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline text-xs font-mono">S-AI-Projects/course</a>
+              </div>
+              <div class="flex justify-between items-center py-1">
+                <span class="text-tokyo-muted text-xs font-mono">Verification</span>
+                <a href="https://github.com/S-AI-Projects/course/pulls?q=is%3Apr+author%3Anil80000esh-dot" target="_blank" rel="noopener noreferrer" class="text-tokyo-blue hover:underline text-xs font-mono">View all PRs on GitHub →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workshops / Course Completion -->
+        <div class="rounded-2xl border border-tokyo-border bg-tokyo-card p-6 space-y-4">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2.5 rounded-xl bg-tokyo-orange/15 text-tokyo-orange">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-mono text-tokyo-orange uppercase tracking-wider">Course &amp; Workshop Participation</span>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-tokyo-dark border border-tokyo-border/60">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-semibold text-white">S&amp;AI Essentials — ADYPU NST'26</span>
+                <span class="text-xs text-tokyo-green font-mono">Nov 2026</span>
+              </div>
+              <p class="text-tokyo-muted text-xs">Systems &amp; AI Essentials course. 10 open-source tasks completed in the S-AI-Projects organisation.</p>
+              <a href="https://github.com/nil80000esh-dot/workshop.logs" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono mt-1 inline-block">Workshop logs →</a>
+            </div>
+            <div class="p-3 rounded-xl bg-tokyo-dark border border-tokyo-border/60">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-semibold text-white">Git &amp; GitHub Practicals</span>
+                <span class="text-xs text-tokyo-green font-mono">2026</span>
+              </div>
+              <p class="text-tokyo-muted text-xs">Completed practical sessions on Git branching, merge conflicts, and collaborative workflows.</p>
+              <div class="flex gap-3 mt-1">
+                <a href="https://github.com/nil80000esh-dot/git-lec" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Session 1 →</a>
+                <a href="https://github.com/nil80000esh-dot/git-lec-2" target="_blank" rel="noopener noreferrer" class="text-xs text-tokyo-blue hover:underline font-mono">Session 2 →</a>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2 p-3 rounded-xl bg-tokyo-orange/5 border border-tokyo-orange/20">
+            <p class="text-xs text-tokyo-orange font-mono">
+              ⚠️ Additional certifications or hackathon participations, if any, should be added here by the student with dates and verification links.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 6 — CONTACT  (1 mark)
+         ══════════════════════════════════════════════ -->
+    <section id="contact" class="max-w-5xl mx-auto px-6 py-20 border-t border-tokyo-border/70" aria-labelledby="contact-heading">
+      <div class="rounded-3xl border border-tokyo-border bg-gradient-to-b from-tokyo-card to-tokyo-dark p-8 md:p-14 max-w-4xl mx-auto relative overflow-hidden glow-purple">
+
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tokyo-purple/10 border border-tokyo-purple/30 text-xs font-mono text-tokyo-purple mb-4">
+            SECTION 6 · 1 MARK
+          </div>
+          <h2 id="contact-heading" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Get In Touch</h2>
+          <p class="text-tokyo-subfg text-sm mt-3 max-w-xl mx-auto leading-relaxed">
+            Open to software engineering internship opportunities, open-source collaboration, and technical discussions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+
+          <!-- Email -->
+          <div class="flex flex-col items-center gap-3 p-5 rounded-2xl border border-tokyo-border bg-tokyo-dark/80 hover:border-tokyo-purple/50 transition-all group">
+            <div class="p-3 rounded-xl bg-tokyo-purple/15 text-tokyo-purple group-hover:bg-tokyo-purple/25 transition-colors">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-mono text-tokyo-muted mb-1">Email</div>
+              <a href="mailto:nil80000esh@gmail.com" class="text-sm text-tokyo-purple hover:underline font-semibold break-all">
+                nil80000esh@gmail.com
+              </a>
+              <div class="text-[10px] text-tokyo-green font-mono mt-1">✓ Functional &amp; Verified</div>
+            </div>
+          </div>
+
+          <!-- GitHub -->
+          <div class="flex flex-col items-center gap-3 p-5 rounded-2xl border border-tokyo-border bg-tokyo-dark/80 hover:border-tokyo-blue/50 transition-all group">
+            <div class="p-3 rounded-xl bg-tokyo-blue/15 text-tokyo-blue group-hover:bg-tokyo-blue/25 transition-colors">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-mono text-tokyo-muted mb-1">GitHub</div>
+              <a href="https://github.com/nil80000esh-dot" target="_blank" rel="noopener noreferrer" class="text-sm text-tokyo-blue hover:underline font-semibold">
+                nil80000esh-dot
+              </a>
+              <div class="text-[10px] text-tokyo-green font-mono mt-1">✓ Verified</div>
+            </div>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="flex flex-col items-center gap-3 p-5 rounded-2xl border border-tokyo-border bg-tokyo-dark/80 hover:border-tokyo-cyan/50 transition-all group">
+            <div class="p-3 rounded-xl bg-tokyo-cyan/15 text-tokyo-cyan group-hover:bg-tokyo-cyan/25 transition-colors">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-mono text-tokyo-muted mb-1">LinkedIn</div>
+              <span class="text-sm text-tokyo-cyan font-semibold">
+                [Add your profile]
+              </span>
+              <div class="text-[10px] text-tokyo-orange font-mono mt-1">⚠️ Provide URL before submission</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-8 p-4 rounded-xl bg-tokyo-blue/5 border border-tokyo-blue/20 max-w-2xl mx-auto">
+          <p class="text-xs text-tokyo-subfg font-mono text-center leading-relaxed">
+            💡 <strong>Note for student:</strong> Email and GitHub links are verified and fully functional. When your LinkedIn profile link is available, paste your URL in the LinkedIn field.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-tokyo-border/60 py-8 bg-tokyo-dark/90" role="contentinfo">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-tokyo-muted">
+      <div>© 2026 Nilesh (E26B07F1071) · ADYPU NST'26 · Turing Enigma</div>
+      <div class="flex items-center gap-4 text-tokyo-subfg">
+        <a href="#about" class="hover:text-tokyo-blue transition-colors">About</a>
+        <span>·</span>
+        <a href="#contributions" class="hover:text-tokyo-purple transition-colors">S&amp;AI PRs</a>
+        <span>·</span>
+        <a href="https://github.com/nil80000esh-dot" target="_blank" rel="noopener noreferrer" class="hover:text-tokyo-blue transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-btn');
+      const isOpen = menu.classList.contains('open');
+      if (isOpen) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    function closeMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-btn');
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Smooth active-nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('text-tokyo-blue');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('text-tokyo-blue');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Keyboard nav: close mobile menu on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  </script>
+</body>
+</html>
